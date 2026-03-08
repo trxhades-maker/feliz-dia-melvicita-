@@ -1,0 +1,220 @@
+/* Reset y fondo */
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:#020210;
+    color:white;
+}
+
+/* Fondo borroso */
+.fondo{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:url("nosotros.jpg");
+    background-size:cover;
+    background-position:center;
+    filter:blur(6px) brightness(0.35);
+    z-index:0;
+}
+
+/* Firma */
+.firma{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:22px;
+    color:#00ffff;
+    text-shadow:0 0 10px #00ffff,0 0 20px #00ffff,0 0 40px #00ffff;
+    z-index:1;
+}
+
+/* Contenido central */
+.contenido{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    max-width:600px;
+    z-index:1;
+}
+
+.titulo{
+    font-size:50px;
+    color:#ff4dff;
+    text-shadow:0 0 10px #ff4dff,0 0 30px #ff4dff,0 0 60px #ff4dff,0 0 80px #ff4dff;
+    animation:brilloTitulo 2s infinite alternate;
+}
+
+@keyframes brilloTitulo{
+    0%{text-shadow:0 0 10px #ff4dff,0 0 20px #ff4dff;}
+    100%{text-shadow:0 0 20px #ff99ff,0 0 40px #ff99ff,0 0 60px #ff66ff;}
+}
+
+.titulo span{
+    font-size:38px;
+    color:#ffffff;
+    text-shadow:0 0 10px #ffffff,0 0 20px #ffffff;
+}
+
+.mensaje{
+    margin-top:30px;
+    font-size:22px;
+    line-height:34px;
+    text-shadow:0 0 10px rgba(255,255,255,0.7);
+}
+
+/* Botón */
+.boton{
+    margin-top:40px;
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    background:#ff4dff;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff4dff;
+    transition:0.3s;
+    z-index:1;
+}
+
+.boton:hover{
+    transform:scale(1.1);
+}
+
+/* Estrellas fugaces */
+.estrella{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    box-shadow:0 0 10px white;
+    animation:estrella 3s linear forwards;
+}
+
+@keyframes estrella{
+    0%{transform:translate(0,0); opacity:1;}
+    100%{transform:translate(-1000px,600px); opacity:0;}
+}
+
+/* Decoraciones laterales */
+.decoracion{
+    position:absolute;
+    top:0;
+    width:60px;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+/* Corazones y flores */
+.corazon{
+    position:absolute;
+    font-size:18px;
+    color:#ff4dff;
+    opacity:0.9;
+    animation:flotarCorazon 6s linear forwards;
+}
+
+@keyframes flotarCorazon{
+    0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-50px) scale(1.2); opacity:0;}
+}
+
+.flor{
+    position:absolute;
+    font-size:20px;
+    color:#00ffff;
+    opacity:0.9;
+    animation:flotarFlor 7s linear forwards;
+}
+
+@keyframes flotarFlor{
+    0%{transform:translateY(100vh) scale(0.5) rotate(0deg); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-50px) scale(1.2) rotate(360deg); opacity:0;}
+}
+
+/* Pantalla secundaria */
+.pantallaCompleta{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    flex-direction:column;
+    overflow-y:auto;
+}
+
+/* Marco y foto */
+.marco{
+    position:relative;
+    text-align:center;
+    max-width:900px;
+    max-height:90%;
+}
+
+.foto{
+    width:100%;
+    border-radius:20px;
+    border:15px solid #ff4dff;
+    box-shadow:0 0 50px #ff4dff,0 0 100px #ff4dff inset;
+}
+
+.decoracionesFoto span{
+    position:absolute;
+    font-size:50px;
+    animation:flotar 5s infinite alternate;
+}
+
+.corona{ top:-25px; left:20px; }
+.rosa{ top:-20px; right:20px; }
+
+@keyframes flotar{
+    0%{transform:translateY(0px);}
+    100%{transform:translateY(-15px);}
+}
+
+/* Texto máquina de escribir */
+.textoCompleto{
+    margin-top:20px;
+    font-size:20px;
+    line-height:32px;
+    color:#ffffff;
+    text-shadow:0 0 10px #ff4dff,0 0 20px #ff4dff;
+    max-height:400px;
+    overflow-y:auto;
+    padding:10px;
+    min-height:200px;
+    white-space:pre-wrap;
+    font-family:"Courier New", Courier, monospace;
+}
+
+/* Detalle en esquina */
+.detalleEsquina{
+    position:absolute;
+    bottom:20px;
+    right:20px;
+    font-size:22px;
+    color:#ff4dff;
+    text-shadow:0 0 10px #ff4dff;
+}
+
+/* Detalle simétrico */
+.detalleSimetrico{
+    display:block;
+    margin-top:20px;
+    font-size:28px;
+    color:#00ffff;
+    text-shadow:0 0 15px #00ffff,0 0 30px #00ffff;
+}
